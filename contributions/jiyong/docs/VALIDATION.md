@@ -1,0 +1,47 @@
+# 검증 기록
+
+## 2026-12-08: 결과 재현
+
+Python 3.13.9와 `requirements-lock.txt`의 패키지 버전을 사용했습니다. 기존 출력이 없는 별도 작업 폴더에서 `--stage final`과 `--stage eda`를 실행했습니다.
+
+기말 결과 CSV 20개와 EDA CSV 6개의 행·열·문자열·결측 위치를 비교했습니다. 수치 비교는 `rtol=1e-8`, `atol=1e-9`를 적용했으며 모두 통과했습니다. 기말 그림 2개, Python 구문, 노트북 JSON, 입력 ZIP도 확인했습니다.
+
+| 기말 결과 파일 | 행수 | 수치 최대 절대 차이 |
+| --- | ---: | ---: |
+| `alternative_retail_model_scores.csv` | 105 | 6.55e-14 |
+| `alternative_retail_weekly_forecasts.csv` | 1860 | 2.66e-15 |
+| `brent_rbob_matched_comparisons.csv` | 10 | 0 |
+| `brent_rbob_matched_forecasts.csv` | 170 | 0 |
+| `brent_rbob_matched_scores.csv` | 8 | 0 |
+| `four_week_budget_baseline_forecasts.csv` | 1240 | 5.82e-11 |
+| `four_week_budget_baseline_scores.csv` | 50 | 4.55e-12 |
+| `fuel_budget_backtest.csv` | 80 | 0 |
+| `live_forecast_scores.csv` | 11 | 0 |
+| `ml_signal_comparisons.csv` | 840 | 0 |
+| `ml_signal_scores.csv` | 690 | 0 |
+| `ml_signal_weekly_forecasts.csv` | 7440 | 0 |
+| `paired_state_comparisons.csv` | 315 | 0 |
+| `price_direction_metrics.csv` | 816 | 0 |
+| `regional_forecast_summary.csv` | 55 | 0 |
+| `regional_weekly_forecasts.csv` | 6820 | 0 |
+| `retail_signal_followup_correlations.csv` | 72 | 1.67e-16 |
+| `retail_signal_followup_metrics.csv` | 104 | 3.78e-08 |
+| `state_forecast_metrics.csv` | 252 | 0 |
+| `weekly_state_forecasts.csv` | 4340 | 0 |
+
+Brent 노트북 전체 재적합, 중간 분석 전체 재실행, 새 가상환경에서의 패키지 재설치는 이 점검에 포함되지 않았습니다.
+
+## 주요 대조값
+
+- 353주 C → D RMSE 감소율: Florida 2.9132%, Texas 1.2142%
+- 전국 A/C ROC-AUC: 0.7433 / 0.8090
+- 전국 A/C AP: 0.7134 / 0.7994
+- Florida C/D ROC-AUC: 0.7663 / 0.8020
+- Texas C/D ROC-AUC: 0.7421 / 0.7582
+
+## 2026-12-10: 문서·주석 정리 점검
+
+Python 파일 20개는 주석과 설명 문자열을 제외한 구문 트리가 기존 코드와 동일했습니다. 입력 데이터, CSV·그림 결과, 노트북, 패키지 목록 61개 파일은 SHA-256이 같았습니다.
+
+`--check`와 `--list`를 확인하고, 별도 작업 폴더에서 `--stage evaluation`을 실행했습니다. `price_direction_metrics.csv` 816행과 `fuel_budget_backtest.csv` 80행은 기존 저장 결과와 값이 모두 일치했습니다.
+전체 모형 재적합은 12월 8일 검증 기록을 따릅니다. 이번 점검에서는 전국 A/C 재적합을 포함한 상승 판별 평가와 주간 예산 평가를 다시 실행했습니다.

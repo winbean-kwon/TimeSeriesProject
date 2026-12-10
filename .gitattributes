@@ -1,0 +1,2 @@
+# Keep snapshot bytes unchanged on checkout.
+contributions/jiyong/** -text

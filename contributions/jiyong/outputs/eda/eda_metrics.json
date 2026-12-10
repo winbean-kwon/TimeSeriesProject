@@ -1,0 +1,51 @@
+{
+  "weekly_rows": 1305,
+  "model_rows_with_target_and_brent": 1300,
+  "date_start": "2000-01-03",
+  "date_end": "2024-12-30",
+  "raw_brent_missing": 486,
+  "weeks_without_brent": 2,
+  "weeks_without_brent_dates": [
+    "2000-01-03",
+    "2002-02-18"
+  ],
+  "weeks_with_fewer_than_4_brent_observations": 104,
+  "best_absolute_lag_correlation": {
+    "brent_lag_weeks": 0.0,
+    "correlation_with_next_gas_change": 0.4088335425854238,
+    "n": 1300.0
+  },
+  "up_weeks": 698,
+  "down_weeks": 603,
+  "flat_weeks": 0,
+  "stationarity": {
+    "gas_price_level": {
+      "n": 1305,
+      "adf_stat": -3.1302875493642355,
+      "adf_p_value": 0.02439146573154068,
+      "kpss_stat": 2.38305955577019,
+      "kpss_p_value": 0.01
+    },
+    "gas_price_first_difference": {
+      "n": 1304,
+      "adf_stat": -13.353996433588554,
+      "adf_p_value": 5.595658928425128e-25,
+      "kpss_stat": 0.04289426003096234,
+      "kpss_p_value": 0.1
+    },
+    "brent_weekly_level": {
+      "n": 1303,
+      "adf_stat": -2.5568489509707835,
+      "adf_p_value": 0.1022476376514797,
+      "kpss_stat": 1.544497137639249,
+      "kpss_p_value": 0.01
+    },
+    "brent_weekly_first_difference": {
+      "n": 1301,
+      "adf_stat": -11.173685054844137,
+      "adf_p_value": 2.6025022524749972e-20,
+      "kpss_stat": 0.06184483731802971,
+      "kpss_p_value": 0.1
+    }
+  }
+}
