@@ -1,0 +1,5 @@
+﻿Series,Form,N,ADF p (const),ADF p (const+trend),KPSS p (const),KPSS p (const+trend)
+Gasoline (GASREGW),Level,781,0.146,0.028,≤0.01,0.040
+Gasoline (GASREGW),First difference,780,0.0,0.0,≥0.10,≥0.10
+Brent (weekly average),Level,781,0.294,0.124,≤0.01,0.082
+Brent (weekly average),First difference,780,0.0,0.0,≥0.10,≥0.10

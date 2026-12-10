@@ -1,0 +1,20 @@
+step,candidate,RMSE
+1. Brent close lags (sym),lags 0..0,0.03892460033413069
+1. Brent close lags (sym),lags 0..1,0.03861762436917529
+1. Brent close lags (sym),lags 0..2,0.038229774902364
+1. Brent close lags (sym),lags 0..3,0.0381202679335536
+1. Brent close lags (asym),lags 0..0,0.03891269088908211
+1. Brent close lags (asym),lags 0..1,0.0384100505326132
+1. Brent close lags (asym),lags 0..2,0.03797189948358344
+1. Brent close lags (asym),lags 0..3,0.03791052073135216
+2. ECM form (on Asym-close),"margin (retail−wholesale), linear",0.03680408000004296
+2. ECM form (on Asym-close),"margin (retail−wholesale), asymmetric",0.036201352686228094
+2. ECM form (on Asym-close),"spread (retail−crude), linear",0.03775161971842635
+2. ECM form (on Asym-close),"spread (retail−crude), asymmetric",0.037555151428985356
+"3. Wholesale close lags (asym, with ECM)",lags 0..0,0.03642874042286529
+"3. Wholesale close lags (asym, with ECM)",lags 0..1,0.03625531773368444
+"3. Wholesale close lags (asym, with ECM)",lags 0..2,0.03632999525458146
+"3. Wholesale close lags (asym, with ECM)",lags 0..3,0.0365613408560649
+0. reference,ARIMA,0.03941309872505469
+0. reference,Sym-mean,0.0384791304264018
+0. reference,Asym-mean,0.03836033010717042

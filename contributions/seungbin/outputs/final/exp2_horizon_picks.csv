@@ -1,0 +1,49 @@
+series,h,pick
+California,1,(4) +both
+California,2,(4) +both
+California,3,(4) +both
+California,4,(4) +both
+Colorado,1,(3) +deviation
+Colorado,2,(4) +both
+Colorado,3,(4) +both
+Colorado,4,(4) +both
+Florida,1,(4) +both
+Florida,2,(4) +both
+Florida,3,(4) +both
+Florida,4,(4) +both
+Gulf Coast (PADD 3),1,(4) +both
+Gulf Coast (PADD 3),2,(4) +both
+Gulf Coast (PADD 3),3,(4) +both
+Gulf Coast (PADD 3),4,(3) +deviation
+Lower Atlantic (PADD 1C),1,(4) +both
+Lower Atlantic (PADD 1C),2,(4) +both
+Lower Atlantic (PADD 1C),3,(4) +both
+Lower Atlantic (PADD 1C),4,(3) +deviation
+Massachusetts,1,(4) +both
+Massachusetts,2,(4) +both
+Massachusetts,3,(4) +both
+Massachusetts,4,(4) +both
+Minnesota,1,(3) +deviation
+Minnesota,2,(3) +deviation
+Minnesota,3,(4) +both
+Minnesota,4,(4) +both
+New York,1,(4) +both
+New York,2,(4) +both
+New York,3,(4) +both
+New York,4,(4) +both
+Ohio,1,(3) +deviation
+Ohio,2,(3) +deviation
+Ohio,3,(3) +deviation
+Ohio,4,(3) +deviation
+Texas,1,(4) +both
+Texas,2,(4) +both
+Texas,3,(4) +both
+Texas,4,(4) +both
+US,1,(3) +deviation
+US,2,(3) +deviation
+US,3,(3) +deviation
+US,4,(3) +deviation
+Washington,1,(3) +deviation
+Washington,2,(4) +both
+Washington,3,(4) +both
+Washington,4,(4) +both

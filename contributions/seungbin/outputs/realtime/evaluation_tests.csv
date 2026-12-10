@@ -1,0 +1,6 @@
+hypothesis,weeks,mean normalized gain,series improved (of 12),one-sided HAC p
+H1: M1 better than ARIMA,6,0.3855936660238614,12,
+H2: M2 better than M1,6,0.0025727110330458266,8,
+H3: M2 better than ARIMA,6,0.38816637705690726,12,
+H4 (amended 11-12): M3 better than ARIMA,6,-0.0819942536883477,5,
+H5 (amended 11-12): M4 better than ARIMA,6,-0.05167707687498795,6,
