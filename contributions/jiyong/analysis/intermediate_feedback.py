@@ -1,4 +1,4 @@
-"""Re-score matched forecasts and run expanding-window sensitivity checks."""
+"""Evaluate saved forecasts and check sensitivity using an expanding window."""
 
 from pathlib import Path
 from zipfile import ZipFile
@@ -91,7 +91,7 @@ def expanding_ols(table, columns, evaluation):
     x = table[columns].to_numpy()
     predictions = []
     for index in evaluation:
-        # Target change for the previous row is already observed at this origin.
+        # The previous row's target is known at the current forecast origin.
         beta, _, rank, _ = np.linalg.lstsq(x[:index], y[:index], rcond=None)
         assert rank == len(columns)
         predictions.append(x[index] @ beta)
@@ -106,8 +106,8 @@ def sensitivity_checks(weekly):
         for region, code in [("California", "SCA"), ("Texas", "STX")]:
             prices[region] = archive_series(archive, f"state_prices/EMM_EPMR_PTE_{code}_DPG.csv", "price")
 
-    # Friday observation is normally published the following Wednesday.
-    # A 10-day offset makes it available only from the Monday after that release.
+    # Friday's observation is normally released the following Wednesday.
+    # Use it from the next Monday by shifting the observation date by 10 days.
     stocks_change = (100 * stocks.pct_change(fill_method=None)).shift(freq="10D")
     panel = pd.DataFrame(index=weekly.index)
     panel["stock_change"] = stocks_change

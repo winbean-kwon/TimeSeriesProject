@@ -32,7 +32,7 @@ def target_frame(retail):
 
 def regional_forecasts(archive, state, local_spot, end_of_spot_sample):
     retail = archive_series(archive, f"state_prices/EMM_EPMR_PTE_{state}_DPG", "date", "price")
-    # Both states are scored through the same fully observed spot week.
+    # Use the same final week of complete spot price data for both states.
     ny = read_series(archive, "DGASNYH", "DGASNYH").loc[:end_of_spot_sample]
     local = archive_series(archive, local_spot, "observation_date", local_spot).loc[:end_of_spot_sample]
     panel = target_frame(retail)
@@ -56,8 +56,8 @@ def inventory_forecasts(archive):
     stocks = archive_series(archive, "WGTSTUS1", "date", "WGTSTUS1").asfreq("W-FRI")
     same_season = pd.concat([stocks.shift(52 * year) for year in range(1, 6)], axis=1)
     reference = same_season.mean(axis=1).where(same_season.notna().all(axis=1))
-    # Friday reference week + 10 days is the following Monday after the
-    # ordinary publication week. The archive is not a historical vintage set.
+    # Allow 10 days from Friday's observation to the first Monday after release.
+    # The archive does not track data revisions by release date.
     inventory_gap = (stocks / reference - 1).shift(freq="10D")
     panel = target_frame(retail)
     panel["도매가 변화"] = ny.reindex(panel.index).diff()

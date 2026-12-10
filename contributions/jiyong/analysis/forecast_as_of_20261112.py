@@ -1,4 +1,4 @@
-"""Reproduce the 2026-11-12 live forecast from its frozen EIA observations."""
+"""Reproduce the forecast recorded on 2026-11-12 using the saved EIA data."""
 
 from zipfile import ZipFile
 
@@ -19,8 +19,8 @@ RETAIL_UPDATE = {
     "2026-11-02": 4.153,
     "2026-11-09": 3.995,
 }
-# Friday closes from the public EIA history. Nov 3 was the latest daily
-# observation visible at the cutoff. The week ending Nov 6 was incomplete.
+# EIA daily observations were available through Nov 3 at the cutoff.
+# The week ending Nov 6 was incomplete, so the last weekly close was Oct 30.
 WHOLESALE_UPDATE = {
     "2026-10-09": 3.020,
     "2026-10-16": 2.968,

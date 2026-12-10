@@ -1,4 +1,4 @@
-"""Score weekly fuel budgets under the same fixed fuel-use and reserve assumptions."""
+"""Evaluate weekly budget errors with fixed fuel use and reserve amounts."""
 
 import pandas as pd
 

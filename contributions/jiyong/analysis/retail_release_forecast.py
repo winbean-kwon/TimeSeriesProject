@@ -1,4 +1,4 @@
-"""Test same-release national retail prices as a predictor of state retail prices."""
+"""Test whether national retail price changes improve state forecasts one week ahead."""
 
 from zipfile import ZipFile
 

@@ -1,4 +1,4 @@
-"""Evaluate next-week gasoline price increases from the existing backtest forecasts."""
+"""Evaluate how well saved forecasts identify weeks with price increases."""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -107,7 +107,7 @@ def main():
     machine_learning = read_forecasts("ml_signal_weekly_forecasts.csv")
     brent = read_forecasts("brent_rbob_matched_forecasts.csv")
 
-    # Reproduce the national A/C comparison with the same fit as the regional A–D forecasts.
+    # Fit national A/C models using the same method as the regional A–D models.
     retail, futures, _ = load_inputs({})
     national = matched_forecasts(retail["US"], retail["US"], futures).reset_index()
     national_alternative = alternatives.loc[alternatives["region"].eq("US")]

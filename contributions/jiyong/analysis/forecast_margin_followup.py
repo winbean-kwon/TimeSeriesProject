@@ -1,4 +1,4 @@
-"""Matched expanding-window comparisons for Brent closes and retail margins."""
+"""Compare forecasts using Brent closing prices and retail margins."""
 
 from pathlib import Path
 from zipfile import ZipFile
@@ -55,7 +55,7 @@ def build_panel():
     wholesale_close = sources["wholesale"].reindex(panel.index)
     for name, level in [("margin", wholesale_close), ("stale_margin", wholesale_close.shift(1))]:
         margin = retail - level
-        # The reference level uses the preceding 52 calendar weeks only.
+        # Exclude the current week from the 52-week reference average.
         gap = margin - margin.shift(1).rolling(52).mean()
         panel[f"{name}_linear"] = margin
         panel[f"{name}_centered"] = gap

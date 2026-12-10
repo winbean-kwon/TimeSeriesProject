@@ -1,4 +1,4 @@
-"""Test price-signal contributions with linear and tree-based regressions."""
+"""Compare OLS, Ridge, and gradient boosting using the same price predictors."""
 
 import numpy as np
 import pandas as pd

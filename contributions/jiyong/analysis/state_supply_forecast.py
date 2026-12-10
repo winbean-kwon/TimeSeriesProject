@@ -1,4 +1,4 @@
-"""Test whether weekly gasoline demand and refinery utilization help state forecasts."""
+"""Test whether supply and refinery utilization indicators improve state forecasts."""
 
 from zipfile import ZipFile
 
@@ -32,14 +32,14 @@ def supply_features(archive):
     )
     assert update.index.equals(pd.date_range("2025-01-03", "2026-10-02", freq="W-FRI"))
     supply = pd.concat([history, update], verify_integrity=True).sort_index().asfreq("W-FRI")
-    # Smooth weekly shipment noise before comparing the same season across five prior years.
+    # Average four weeks before comparing with the same season in the prior five years.
     demand = supply[DEMAND].rolling(4).mean()
     utilization = supply[UTILIZATION]
     features = pd.DataFrame({
         "demand_gap": demand.div(sum(demand.shift(52 * year) for year in range(1, 6)) / 5) - 1,
         "utilization_gap": utilization - sum(utilization.shift(52 * year) for year in range(1, 6)) / 5,
     })
-    # Friday reference dates move to the Monday after the usual release week.
+    # Shift Friday's observation date to the first Monday after its usual release.
     features = features.shift(freq="10D")
     stale = features.shift(1).add_suffix("_stale")
     # EIA delayed the December 19 observation to December 29 at 5 p.m. ET.

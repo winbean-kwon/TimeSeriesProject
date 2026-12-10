@@ -1,4 +1,4 @@
-"""Check window sensitivity, wholesale inputs, and concentration of forecast gains."""
+"""Check forecast gains across spread windows, wholesale inputs, and market conditions."""
 
 from zipfile import ZipFile
 

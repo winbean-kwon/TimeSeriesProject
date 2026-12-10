@@ -1,4 +1,4 @@
-"""Compare shorter training windows and robust loss for the existing price signals."""
+"""Compare training windows and regression methods using the same price predictors."""
 
 import numpy as np
 import pandas as pd

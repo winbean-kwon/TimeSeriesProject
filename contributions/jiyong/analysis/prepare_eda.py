@@ -1,10 +1,7 @@
-"""Preprocess FRED gasoline and Brent series and generate reproducible EDA outputs.
+"""Prepare weekly gasoline and Brent data and produce EDA tables and plots.
 
-Forecast-origin convention
---------------------------
-For a gasoline observation dated Monday t, Brent information is restricted to
-the seven calendar days [t-7, t-1].  The prediction target is gasoline at t+7.
-Thus every feature is observable no later than the forecast origin t.
+For a gasoline observation on Monday t, use Brent observations from t-7
+through t-1 to predict the gasoline price on the next Monday, t+7.
 """
 
 from __future__ import annotations

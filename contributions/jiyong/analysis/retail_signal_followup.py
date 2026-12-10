@@ -1,4 +1,4 @@
-"""Check how much other states' retail prices explain the Florida and Texas gains."""
+"""Check whether other states' price changes improve Florida and Texas forecasts."""
 
 import numpy as np
 import pandas as pd
@@ -24,7 +24,8 @@ def price_changes(retail):
 
 def make_panel(name, retail, changes):
     panel = target_frame(retail[name]).assign(national_change=changes["US"])
-    # Exclude both FL and TX from their shared peer signal; otherwise exclude the target state.
+    # Use the same peer states for FL and TX by excluding both.
+    # For other targets, exclude only the target state.
     excluded = set(STATES) if name in STATES else {name}
     peers = [peer for peer in STATE_NAMES if peer not in excluded]
     panel["other_states_change"] = changes[peers].mean(axis=1, skipna=False)
@@ -44,7 +45,7 @@ def partial_correlation(frame, signal):
 
 def compare(name, dates, predictions, pairs, sensitivity="none"):
     sample = predictions.loc[dates]
-    # Forecasts are price changes, so actual minus predicted is the level error as well.
+    # With the same starting price, errors in changes equal errors in price levels.
     errors = sample.drop(columns=["target_date", "actual_change"]).rsub(sample["actual_change"], axis=0) * 100
     if sensitivity == "exclude_five_largest_moves":
         errors = errors.drop(index=sample["actual_change"].abs().nlargest(5).index)
