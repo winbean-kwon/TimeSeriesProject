@@ -4,13 +4,13 @@
 
 ## English
 
-Weekly U.S. regular gasoline price forecasts using price history, national retail changes, and the retail–RBOB futures spread.
+This project forecasts next week's U.S. regular gasoline prices. It compares forecasts based on price history with models that also use national retail price changes and the gap between retail and RBOB futures prices.
 
-The analysis is in [contributions/jiyong/](contributions/jiyong/). It includes Python scripts, two Brent notebooks, input snapshots, and saved results. Input archives contain shared team data.
+The code, two Brent forecasting notebooks, data snapshots, and results are in [contributions/jiyong/](contributions/jiyong/). The input archives include data shared by the team.
 
 ### Run
 
-Python 3.11 or later is required. The analysis was checked with Python 3.13.9 and the versions in `requirements-lock.txt`.
+Python 3.11 or later is required. The code was run with Python 3.13.9 and the package versions listed in `requirements-lock.txt`.
 
 From the repository root:
 
@@ -20,23 +20,23 @@ python contributions/jiyong/run_analysis.py --check
 python contributions/jiyong/run_analysis.py --stage final
 ```
 
-To recalculate ROC/PR and weekly budget results using the saved forecasts:
+To evaluate price increases and weekly budgets using the saved forecasts, run the following command. The national A and C models are fitted again during this step.
 
 ```bash
 python contributions/jiyong/run_analysis.py --stage evaluation
 ```
 
-Other stages and notebook instructions are in the [analysis README](contributions/jiyong/README.md).
+Instructions for other analysis stages and the notebooks are in the [analysis README](contributions/jiyong/README.md).
 
 ### Models and evaluation
 
-The regional comparison uses four models: price history (A), history plus national retail change (B), history plus RBOB spread deviation (C), and both signals (D). The spread reference is the preceding 52 weeks, excluding the forecast origin.
+The regional comparison uses four models: price history (A), history plus national retail change (B), history plus RBOB spread deviation (C), and both signals (D). The spread deviation is measured against its average over the preceding 52 weeks, excluding the current week.
 
 - Validation/reference: 2015–2019.
 - Main backtest: January 6, 2020–October 5, 2026, 353 target weeks.
 - Recent retrospective comparison: October 12–November 16, 2026, six weeks.
 
-Data are fixed snapshots. The main historical results do not reconstruct data revisions available at each original release date. Budget and auxiliary Brent experiments use separately documented specifications.
+The analysis uses saved data snapshots and does not reconstruct the data revisions available on each historical release date. The budget and supplementary Brent experiments use different model specifications, which are described in their reports.
 
 ### Documentation
 
@@ -48,9 +48,9 @@ Data are fixed snapshots. The main historical results do not reconstruct data re
 
 ## 한국어
 
-가격 이력, 전국 소매가격 변화, 소매가격과 RBOB 선물의 가격차를 이용해 미국 일반 휘발유의 주간 가격을 예측합니다.
+미국 일반 휘발유의 다음 주 가격을 예측하는 프로젝트입니다. 과거 가격만 사용하는 모형에 전국 소매가격 변화와 소매가격·RBOB 선물 가격차를 추가해 예측 성능을 비교했습니다.
 
-분석은 [contributions/jiyong/](contributions/jiyong/)에 있습니다. Python 코드, Brent 노트북 2개, 입력 데이터와 결과 파일을 포함합니다. 입력 ZIP에는 팀 공통 자료가 들어 있습니다.
+[contributions/jiyong/](contributions/jiyong/)에 Python 코드, Brent 예측 노트북 2개, 입력 데이터와 분석 결과를 정리했습니다. 입력 ZIP에는 팀에서 공유한 데이터가 포함되어 있습니다.
 
 ### 실행
 
@@ -64,7 +64,7 @@ python contributions/jiyong/run_analysis.py --check
 python contributions/jiyong/run_analysis.py --stage final
 ```
 
-저장된 예측값으로 ROC·PR과 주간 예산 결과를 다시 계산하려면 다음을 실행합니다.
+저장된 예측값으로 가격 상승 판별과 주간 예산 결과를 다시 계산하려면 다음 명령을 실행합니다. 이 과정에서 전국 A·C 모형은 다시 추정합니다.
 
 ```bash
 python contributions/jiyong/run_analysis.py --stage evaluation
@@ -74,13 +74,13 @@ python contributions/jiyong/run_analysis.py --stage evaluation
 
 ### 모형과 평가 기간
 
-지역별 비교는 가격 이력(A), 이력에 전국 소매가격 변화를 추가한 모형(B), RBOB 가격차 편차를 추가한 모형(C), 두 변수를 함께 사용한 모형(D)으로 구성됩니다. 가격차의 기준 평균은 예측 원점을 제외한 직전 52주입니다.
+지역별 분석에서는 과거 가격만 사용하는 A, 전국 소매가격 변화를 추가한 B, RBOB 가격차 편차를 추가한 C, 두 변수를 모두 추가한 D를 비교했습니다. 가격차 편차는 당주의 가격차에서 당주를 제외한 직전 52주 평균을 뺀 값입니다.
 
-- 검증·참고 구간: 2015~2019년
-- 주 백테스트: 2020년 1월 6일~2026년 10월 5일, 공통 353주
+- 검증 참고 기간: 2015~2019년
+- 주요 백테스트: 2020년 1월 6일~2026년 10월 5일, 공통 353주
 - 최근 사후 비교: 2026년 10월 12일~11월 16일, 6주
 
-분석에는 고정된 데이터 스냅샷을 사용합니다. 주 백테스트는 과거 발표일별 자료 개정 이력까지 재구성한 결과는 아닙니다. 예산 실험과 Brent 보조 비교의 사양은 각 분석 문서에 별도로 설명했습니다.
+분석에는 당시 저장한 데이터 스냅샷을 사용했으며, 과거 발표일별 자료 개정 이력까지 복원하지는 않았습니다. 예산 실험과 Brent 보조 분석은 모형 구성이 달라 각 문서에서 따로 설명했습니다.
 
 ### 분석 문서
 

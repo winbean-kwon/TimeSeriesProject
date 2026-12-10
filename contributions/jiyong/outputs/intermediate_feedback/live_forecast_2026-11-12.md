@@ -1,12 +1,12 @@
 # Weekly U.S. regular gasoline forecast
 
-- Source snapshot checked 2026-11-12 09:31 KST (data availability check).
-- Latest retail observation 2026-11-09 was $3.995/gal, released November 10.
-- Target observation 2026-11-16 was scheduled to be released November 17.
-- Latest wholesale release checked was November 4, with observations through November 3.
-- The delayed models use the latest complete weekly close, October 30 at $2.968/gal.
-- The original wholesale models require the prior week's close, November 6, which was unavailable in this snapshot.
-- The three fitted models use the same expanding training sample and the latest observed retail change.
+- Data snapshot checked: 2026-11-12 09:31 KST (data availability check).
+- The latest retail price, observed on 2026-11-09, was $3.995/gal, released November 10.
+- The retail price for the target date, 2026-11-16, was scheduled for release on November 17.
+- The latest available wholesale release was dated November 4 and covered observations through November 3.
+- The models with an extra week of lag use the last available complete weekly close: $2.968/gal on October 30.
+- The original wholesale models require the prior week's close, November 6, which was not available in this snapshot.
+- All three fitted models use the same expanding training sample, including the latest observed retail price change.
 
 | Model | Forecast ($/gal) | Change vs November 9 |
 |---|---:|---:|

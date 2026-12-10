@@ -271,39 +271,39 @@ def write_report(df: pd.DataFrame, metrics: dict, out_dir: Path) -> None:
     gas_diff = stat["gas_price_first_difference"]
     brent_level = stat["brent_weekly_level"]
     brent_diff = stat["brent_weekly_first_difference"]
-    report = f"""# 국제유가와 미국 휘발유 가격: 전처리 및 1차 EDA
+    report = f"""# 브렌트유와 미국 휘발유 가격의 기초 분석
 
 ## 전처리 기준
 
-- 휘발유 관측일 월요일 `t`를 예측 원점으로 두었다.
-- 브렌트유는 `t-7일`부터 `t-1일`까지의 유효한 일별 관측치만 주별 집계했다.
+- 휘발유 가격을 관측한 월요일 `t`를 예측 기준일로 정했다.
+- 브렌트유는 `t-7일`부터 `t-1일`까지의 값이 있는 일별 관측치만 사용해 주간 통계를 계산했다.
 - 목표변수는 `t+7일`의 휘발유 가격이다. 따라서 미래 브렌트유 값은 설명변수에 포함되지 않는다.
 - 휴일의 브렌트유 결측치는 0이나 직전값으로 대체하지 않았다. 주간 평균은 해당 주의 실제 관측일만 사용했다.
 - 비대칭 변수는 `brent_change_pos=max(주간변화, 0)`, `brent_change_neg=min(주간변화, 0)`으로 정의했다.
 
 ## 데이터 품질
 
-- 주별 행 수: {metrics['weekly_rows']:,}개 ({metrics['date_start']} ~ {metrics['date_end']})
-- 원본 브렌트유 결측: {metrics['raw_brent_missing']:,}개. 대부분 휴일·비거래일 표기이며 0으로 바꾸지 않았다.
+- 주별 관측값: {metrics['weekly_rows']:,}개 ({metrics['date_start']} ~ {metrics['date_end']})
+- 원자료에서 빠진 브렌트유 관측값: {metrics['raw_brent_missing']:,}개. 대부분 휴일·비거래일 표기이며 0으로 바꾸지 않았다.
 - 브렌트유 주간값이 완전히 없는 주: {metrics['weeks_without_brent']:,}개
 - 완전 결측 주의 휘발유 기준일: {', '.join(metrics['weeks_without_brent_dates'])}. 첫 날짜는 원유 자료 시작 전이며, 2002-02-18은 직전 주 원유 관측 5개가 모두 결측이다.
 - 브렌트유 유효 관측이 4일 미만인 주: {metrics['weeks_with_fewer_than_4_brent_observations']:,}개
-- 목표값과 핵심 유가 변수를 모두 갖춘 모델 후보 표본: {metrics['model_rows_with_target_and_brent']:,}개
+- 목표값과 핵심 유가 변수가 모두 있는 주차: {metrics['model_rows_with_target_and_brent']:,}개
 
-## 1차 관찰
+## 기초 분석 결과
 
-- 가격 수준 간 상관계수는 {corr_level:.3f}이다. 두 수준 시계열의 추세 때문에 이 값만으로 예측력을 판단하면 안 된다.
+- 가격 수준 간 상관계수는 {corr_level:.3f}이다. 두 가격에 공통된 추세가 있어 이 상관계수만으로 예측력을 판단하기는 어렵다.
 - 직전 주 브렌트유 변화와 다음 주 휘발유 변화의 단순 상관계수는 {corr0:.3f}이다.
-- 브렌트유 상승 구간의 단순 회귀 기울기는 {up_slope:.4f}, 하락 구간은 {down_slope:.4f}이다. 이는 비대칭 가능성을 탐색하는 기술통계이며 인과효과나 표본 외 예측 개선의 증거는 아니다.
-- 휘발유 수준은 ADF p={gas_level['adf_p_value']:.3f}, KPSS p={gas_level['kpss_p_value']:.3f}로 검정이 엇갈린다. 구조변화와 장기 추세의 영향을 의심할 수 있다.
-- 브렌트유 수준은 ADF p={brent_level['adf_p_value']:.3f}, KPSS p={brent_level['kpss_p_value']:.3f}로 비정상성 쪽의 근거가 더 강하다.
+- 브렌트유 상승 구간의 단순 회귀 기울기는 {up_slope:.4f}, 하락 구간은 {down_slope:.4f}이다. 이 수치는 상승·하락 구간의 관계를 요약한 것으로, 인과효과나 새로운 기간에서의 예측력은 별도로 검증해야 한다.
+- 휘발유 수준은 ADF p={gas_level['adf_p_value']:.3f}, KPSS p={gas_level['kpss_p_value']:.3f}로 검정이 엇갈린다. 구조변화와 장기 추세의 영향을 함께 살펴볼 필요가 있다.
+- 브렌트유 수준은 ADF p={brent_level['adf_p_value']:.3f}, KPSS p={brent_level['kpss_p_value']:.3f}로 정상 시계열로 보기 어렵다는 결과에 가깝다.
 - 1차 차분은 휘발유(ADF p={gas_diff['adf_p_value']:.3g}, KPSS p={gas_diff['kpss_p_value']:.3f})와 브렌트유(ADF p={brent_diff['adf_p_value']:.3g}, KPSS p={brent_diff['kpss_p_value']:.3f}) 모두 정상성에 부합한다. ARIMA 차분 차수는 이후 잔차 진단과 롤링 검증으로 최종 결정한다.
-- 시차별 단순 상관은 `lag_correlations.csv`에 저장했다. 최종 시차는 전체표본 상관 최대값으로 고르지 않고 롤링 검증의 학습 구간 안에서 선택해야 한다.
+- 시차별 단순 상관은 `lag_correlations.csv`에 저장했다. 시차를 선택할 때는 전체 표본의 상관계수 대신 각 예측 시점의 학습 자료만 사용해야 한다.
 
-## 다음 단계
+## 후속 예측 분석의 비교 기준
 
 1. 공통 평가기간과 초기 학습기간을 정한다.
-2. 동일한 롤링/확장창에서 naive, ARIMA, 대칭 ARIMAX, 비대칭 ARIMAX를 비교한다.
+2. 같은 이동창 또는 확장창에서 가격 유지 기준, ARIMA, 대칭·비대칭 ARIMAX를 비교한다.
 3. 시차와 ARIMA 차수는 각 예측 원점의 학습자료만 이용해 선택한다.
 4. MAE·RMSE와 함께 Diebold-Mariano 검정 또는 예측손실 차이의 블록 부트스트랩을 검토한다.
 """
