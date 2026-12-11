@@ -1,4 +1,7 @@
-"""Compare Brent and RBOB predictors on Sam's test weeks and a later period."""
+"""Compare Brent and RBOB predictors on the same target weeks.
+
+Evaluation periods: 2023-07-10 to 2024-12-30 and 2025-01-06 to 2026-10-05.
+"""
 
 from warnings import catch_warnings, simplefilter
 from zipfile import ZipFile
