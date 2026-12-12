@@ -1,6 +1,11 @@
-hypothesis,weeks,mean normalized gain,series improved (of 12),one-sided HAC p
-H1: M1 better than ARIMA,8,0.3680223476499705,12,0.035181584771179164
-H2: M2 better than M1,8,0.01190753946383654,9,0.08120284765561103
-H3: M2 better than ARIMA,8,0.37992988711380704,12,0.026106480156378287
-H4 (amended 11-12): M3 better than ARIMA,8,-0.0044955360596981575,6,0.5103936950897112
-H5 (amended 11-12): M4 better than ARIMA,8,0.00013983558788652206,7,0.49957538298865445
+sample,hypothesis,weeks,n,obs improved,mean normalized gain,series improved (of 12),one-sided HAC p
+live,H1: M1 better than ARIMA,2,24,17,0.5892016722630612,11,
+live,H2: M2 better than M1,2,24,10,0.008564727995645987,7,
+live,H3: M2 better than ARIMA,2,24,17,0.5977664002587071,11,
+live,H4 (amended 11-12): M3 better than ARIMA,2,24,18,0.6000876983500711,12,
+live,H5 (amended 11-12): M4 better than ARIMA,2,24,18,0.5007927364439874,11,
+holdout,H1: M1 better than ARIMA,6,72,41,0.25672413657401316,10,
+holdout,H2: M2 better than M1,6,72,36,0.012295783770855469,8,
+holdout,H3: M2 better than ARIMA,6,72,41,0.2690199203448686,10,
+holdout,H4 (amended 11-12): M3 better than ARIMA,6,72,27,-0.2996452872803457,3,
+holdout,H5 (amended 11-12): M4 better than ARIMA,6,72,32,-0.23727531814029032,3,

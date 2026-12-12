@@ -28,7 +28,7 @@ plt.rcParams["font.family"] = "AppleGothic"; plt.rcParams["axes.unicode_minus"] 
 SERIES = {"US": "NUS", "Florida": "SFL", "Texas": "STX", "Ohio": "SOH", "Colorado": "SCO", "Minnesota": "SMN", "Washington": "SWA",
           "California": "SCA", "New York": "SNY", "Massachusetts": "SMA", "Gulf Coast (PADD 3)": "R30",
           "Lower Atlantic (PADD 1C)": "R1Z"}
-STATES9 = [s for s in SERIES if "PADD" not in s]
+STATES9 = [s for s in SERIES if s != "US" and "PADD" not in s]   # the 9 states only (2026-12-12 fix: US was included)
 # approximate share of US gasoline volume (EIA SEDS, recent years) for the leave-own-out national change
 W_OWN = {"Florida": .068, "Texas": .105, "Ohio": .037, "Colorado": .017, "Minnesota": .019, "Washington": .021,
          "California": .105, "New York": .040, "Massachusetts": .018, "Gulf Coast (PADD 3)": .135, "Lower Atlantic (PADD 1C)": .17}

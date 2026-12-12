@@ -10,7 +10,8 @@ What it does
 2. Rebuilds the features exactly as improved_forecast.ipynb does. Model specs are frozen below.
 3. Forecasts every target week after the freeze boundary that is not yet in the log, for 12 series x 3 models.
    Rows already in outputs/realtime/forecast_log.csv are never recomputed or overwritten (append-only).
-4. Evaluates all forecasts whose actual value is now known (outputs/realtime/evaluation.csv).
+4. Evaluates all forecasts whose actual value is now known (outputs/realtime/evaluation_*.csv). Live (published
+   before the target) and holdout rows are scored separately; p-values only for live, from 8 scored live weeks.
 """
 import sys, json, warnings, urllib.request
 from datetime import date
@@ -54,7 +55,8 @@ FUT_MODELS = {"M3 Fut Brent+devECM", "M4 Fut devECM only"}
 MODELS.update({"M5 Fut dev+national": ["m_dev_f", "dnat"],     # (4) both: M4 + this week's national retail change
                "M6 National only": ["dnat"]})                 # (2) national change only
 FUT_MODELS = FUT_MODELS | {"M5 Fut dev+national"}
-STATE_LIVE_FROM = pd.Timestamp("2026-11-30")                  # first target forecast before its release
+STATE_LIVE_FROM = pd.Timestamp("2026-11-30")                  # first target forecast before its release (documentation only;
+                                                              # since 2026-12-12 live/holdout comes from the log, see is_live)
 STATE_MODELS = {"M5 Fut dev+national": {"Florida", "Texas"}, "M6 National only": {"Florida", "Texas"}}
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{}?period1=946684800&period2={}&interval=1d"
 FUT = {"bz": "BZ=F", "rb": "RB=F"}
@@ -297,78 +299,101 @@ def evaluate_coverage(log, frames):
     print(C.round(1).to_string(index=False))
 
 
+def is_live(log):
+    """2026-12-12 fix: a row is live only if it was logged as live AND its run_at precedes the target Monday
+    (EIA publishes the target week's price that Monday evening or later). Everything else is holdout."""
+    run = pd.to_datetime(log["run_at"], format="mixed"); tgt = pd.to_datetime(log["target"], format="mixed")
+    live = (log["mode"] == "live") & (run < tgt)
+    if ((log["mode"] == "live") != live).any():
+        print("warning: rows marked live but run on/after the target date are treated as holdout")
+    return live
+
+
+def split_samples(E, cols):
+    """Errors for the models in `cols` on the (series, target) rows where all of them exist.
+    live    = every compared model's forecast was published before the target (common live observations);
+    holdout = at least one compared model was computed after the target was published (descriptive only)."""
+    E = E[E["model"].isin(cols)]
+    err = E.pivot_table(index=["series", "target"], columns="model", values="err")[cols].dropna()
+    live = E.pivot_table(index=["series", "target"], columns="model", values="live", aggfunc="all")[cols]
+    all_live = live.reindex(err.index).fillna(False).astype(bool).all(axis=1)
+    return {"live": err[all_live], "holdout": err[~all_live]}
+
+
+def hac_p(dl):
+    r = sm.OLS(dl.to_numpy(), np.ones(len(dl))).fit(cov_type="HAC", cov_kwds={"maxlags": 4})
+    return float(1 - norm.cdf(r.params[0] / r.bse[0]))
+
+
 def evaluate(log, frames):
     act = pd.concat([f[["date", "g"]].assign(series=n) for n, f in frames.items()]).rename(columns={"date": "target", "g": "actual"})
     act["target"] = pd.to_datetime(act["target"]).dt.date
-    L = log.copy(); L["target"] = pd.to_datetime(L["target"]).dt.date
-    E = L.merge(act, on=["series", "target"], how="inner")
+    L = log.copy(); L["live"] = is_live(L).to_numpy(); L["target"] = pd.to_datetime(L["target"], format="mixed").dt.date
+    E = L.merge(act, on=["series", "target"], how="inner")   # scored rows only (actual published)
     if E.empty:
         print("\nno actual values yet"); return
     E["err"] = E["actual"] - E["forecast"]
-    WA = E.pivot_table(index=["series", "target"], columns="model", values="err")
     BASE = [m for m in MODELS if m not in STATE_MODELS]
-    W = WA[BASE].dropna()          # H1-H5: the original 12 series x M0-M4 (unchanged by the 11-25 amendment)
-    n_weeks = W.index.get_level_values("target").nunique()
-    rows = []
-    for name in ["ALL (pooled)"] + list(SERIES):
-        w = W if name.startswith("ALL") else W.loc[[name]]
-        rows.append({"series": name, "weeks": w.index.get_level_values("target").nunique(),
-                     **{f"RMSE {m.split()[0]} (¢)": np.sqrt((w[m] ** 2).mean()) * 100 for m in BASE}})
-    T = pd.DataFrame(rows).set_index("series")
-    # pre-registered comparisons: per-week mean of normalized loss differentials across the 12 series
-    scale = (W["M0 ARIMA"] ** 2).groupby(level="series").transform("mean").clip(lower=1e-8)
+    S = split_samples(E, BASE)     # H1-H5: the original 12 series x M0-M4 (unchanged by the 11-25 amendment)
+    n_live = S["live"].index.get_level_values("target").nunique()
     comps = [("H1: M1 better than ARIMA", "M0 ARIMA", "M1 Asym-close+asymECM"),
              ("H2: M2 better than M1", "M1 Asym-close+asymECM", "M2 Asym-close+devECM"),
              ("H3: M2 better than ARIMA", "M0 ARIMA", "M2 Asym-close+devECM"),
              ("H4 (amended 11-12): M3 better than ARIMA", "M0 ARIMA", "M3 Fut Brent+devECM"),
              ("H5 (amended 11-12): M4 better than ARIMA", "M0 ARIMA", "M4 Fut devECM only")]
-    crow = []
-    for lab, base, new in comps:
-        dl = ((W[base] ** 2 - W[new] ** 2) / scale).groupby(level="target").mean()
-        per = (W[base] ** 2 - W[new] ** 2).groupby(level="series").sum()
-        p = np.nan
-        if len(dl) >= 8:
-            r = sm.OLS(dl.to_numpy(), np.ones(len(dl))).fit(cov_type="HAC", cov_kwds={"maxlags": 4})
-            p = float(1 - norm.cdf(r.params[0] / r.bse[0]))
-        crow.append({"hypothesis": lab, "weeks": len(dl), "mean normalized gain": dl.mean(),
-                     "series improved (of 12)": int((per > 0).sum()), "one-sided HAC p": p})
-    C = pd.DataFrame(crow).set_index("hypothesis")
-    T.to_csv(OUT / "evaluation_by_series.csv"); C.to_csv(OUT / "evaluation_tests.csv")
-    evaluate_state(WA)
-    print(f"\n=== evaluation: {n_weeks} target weeks with actuals ===")
-    print(T.round(2).to_string()); print(); print(C.round(3).to_string())
-    if n_weeks < 8:
-        print("\n(p-values need at least 8 weeks; until then report only the descriptive counts)")
+    rows, crow = [], []
+    for sample, W in S.items():
+        if W.empty:
+            continue
+        for name in ["ALL (pooled)"] + list(SERIES):
+            w = W if name.startswith("ALL") else W[W.index.get_level_values("series") == name]
+            rows.append({"sample": sample, "series": name, "weeks": w.index.get_level_values("target").nunique(), "n": len(w),
+                         **{f"RMSE {m.split()[0]} (¢)": np.sqrt((w[m] ** 2).mean()) * 100 for m in BASE}})
+        # pre-registered comparisons: per-week mean of normalized loss differentials across the 12 series
+        scale = (W["M0 ARIMA"] ** 2).groupby(level="series").transform("mean").clip(lower=1e-8)
+        for lab, base, new in comps:
+            dl = ((W[base] ** 2 - W[new] ** 2) / scale).groupby(level="target").mean()
+            per = (W[base] ** 2 - W[new] ** 2).groupby(level="series").sum()
+            # p-values only for the live sample with >= 8 scored live target weeks; never for holdout rows
+            p = hac_p(dl) if sample == "live" and len(dl) >= 8 else np.nan
+            crow.append({"sample": sample, "hypothesis": lab, "weeks": len(dl), "n": len(W),
+                         "obs improved": int((W[new] ** 2 < W[base] ** 2).sum()), "mean normalized gain": dl.mean(),
+                         "series improved (of 12)": int((per > 0).sum()), "one-sided HAC p": p})
+    T = pd.DataFrame(rows); C = pd.DataFrame(crow)
+    T.to_csv(OUT / "evaluation_by_series.csv", index=False); C.to_csv(OUT / "evaluation_tests.csv", index=False)
+    print(f"\n=== evaluation (M0-M4): {n_live} scored live target weeks; holdout reported separately, descriptive only ===")
+    print(T.round(2).to_string(index=False)); print(); print(C.round(3).to_string(index=False))
+    if n_live < 8:
+        print("\n(live p-values need at least 8 scored live weeks; until then report only the descriptive counts)")
+    evaluate_state(E)
 
 
-def evaluate_state(WA):
-    """amendment 2026-11-25: H6-H8 on Florida + Texas. Live = targets from 2026-11-30 (forecasts recorded before release);
-    earlier targets were computed after release and are reported only as holdout."""
+def evaluate_state(E):
+    """amendment 2026-11-25: H6-H8 on Florida + Texas. 2026-12-12 fix: live = (series, target) rows where M0, M4, M5
+    and M6 were all published before the target (from the log's mode/run_at, not by target date); holdout = the rest."""
     cols = ["M0 ARIMA", "M4 Fut devECM only", "M5 Fut dev+national", "M6 National only"]
-    if not set(cols) <= set(WA.columns):
+    if not set(cols) <= set(E["model"]):
         return
-    W = WA.loc[[s for s in ["Florida", "Texas"] if s in WA.index.get_level_values("series")], cols].dropna()
-    tg = pd.to_datetime(W.index.get_level_values("target"))
+    S = split_samples(E[E["series"].isin(["Florida", "Texas"])], cols)
     comps = [("H6: M5 better than M4 (national adds to deviation)", "M4 Fut devECM only"),
              ("H7: M5 better than M6 (deviation adds to national)", "M6 National only"),
              ("H8: M5 better than ARIMA", "M0 ARIMA")]
     out = []
-    for sample, w in [("live (from 2026-11-30)", W[tg >= STATE_LIVE_FROM]), ("holdout (2026-10-19 .. 11-23)", W[tg < STATE_LIVE_FROM])]:
+    for sample, w in S.items():
         if w.empty:
-            out.append({"sample": sample, "hypothesis": "-", "weeks": 0}); continue
+            out.append({"sample": sample, "hypothesis": "-", "weeks": 0, "n": 0}); continue
+        tg = sorted(w.index.get_level_values("target").unique())
         scale = (w["M0 ARIMA"] ** 2).groupby(level="series").transform("mean").clip(lower=1e-8)
         for lab, base in comps:
             dl = ((w[base] ** 2 - w["M5 Fut dev+national"] ** 2) / scale).groupby(level="target").mean()
             per = (w[base] ** 2 - w["M5 Fut dev+national"] ** 2).groupby(level="series").sum()
-            p = np.nan
-            if len(dl) >= 8:
-                r = sm.OLS(dl.to_numpy(), np.ones(len(dl))).fit(cov_type="HAC", cov_kwds={"maxlags": 4})
-                p = float(1 - norm.cdf(r.params[0] / r.bse[0]))
-            out.append({"sample": sample, "hypothesis": lab, "weeks": len(dl), "mean normalized gain": dl.mean(),
+            p = hac_p(dl) if sample == "live" and len(dl) >= 8 else np.nan
+            out.append({"sample": sample, "hypothesis": lab, "weeks": len(dl), "n": len(w),
+                        "targets": f"{tg[0]} .. {tg[-1]}", "mean normalized gain": dl.mean(),
                         "series improved (of 2)": int((per > 0).sum()), "one-sided HAC p": p,
                         **{f"RMSE {m.split()[0]} (¢)": np.sqrt((w[m] ** 2).mean()) * 100 for m in cols}})
     C = pd.DataFrame(out); C.to_csv(OUT / "evaluation_tests_state.csv", index=False)
-    print("\n=== amendment 11-25: Florida + Texas (H6-H8) ==="); print(C.round(3).to_string(index=False))
+    print("\n=== amendment 11-25: Florida + Texas (H6-H8), common observations of M0/M4/M5/M6 ==="); print(C.round(3).to_string(index=False))
 
 
 if __name__ == "__main__":
