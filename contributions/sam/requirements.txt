@@ -1,0 +1,9 @@
+# analysis/rbob_politics.py (checked with Python 3.13)
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+# notebooks/TimeSeries.ipynb also needs these (it was run on Google Colab)
+# statsmodels
+# tensorflow
+# openpyxl
+# xlrd
