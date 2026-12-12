@@ -38,6 +38,31 @@ The regional comparison uses four models: price history (A), history plus nation
 
 The analysis uses saved data snapshots and does not reconstruct the data revisions available on each historical release date. The budget and supplementary Brent experiments use different model specifications, which are described in their reports.
 
+### Exogenous political variables
+
+A separate analysis tests whether news-based political indices improve next week's forecast: the Economic Policy Uncertainty index (EPU) and the Geopolitical Risk index (GPR, including its threats and acts components). The indices are averaged by Monday–Sunday week and converted to log changes. Only the last complete week before the forecast origin is used.
+
+- **Simple model comparison (2020–2024).** Benchmarks, ARIMA, SARIMAX with Brent, EPU and GPR, and LSTM/GRU models on a 78-week test period. Lagged Brent was the only useful exogenous variable. EPU and GPR left RMSE essentially unchanged.
+- **Political indices on top of the RBOB spread model.** The indices were added to the national model C on the same 353 target weeks as the main backtest. No version changed RMSE by more than 0.6% or was statistically significant. The result held in 2020–2024, in 2025–2026, and in weeks with large political shocks.
+
+Political risk appears to reach retail prices through futures prices, so the RBOB spread already carries it at the forecast origin.
+
+| File | Contents |
+| --- | --- |
+| [analysis/rbob_politics.py](contributions/sam/analysis/rbob_politics.py) | Backtest of model C with and without EPU/GPR, with Diebold–Mariano tests and block-bootstrap intervals |
+| [notebooks/TimeSeries.ipynb](contributions/sam/notebooks/TimeSeries.ipynb) | Simple model comparison (26 models) on Google Colab |
+| [docs/report.md](contributions/sam/docs/report.md) | Method, results tables, and robustness checks |
+| [outputs/results.txt](contributions/sam/outputs/results.txt) | Printed result tables from the script |
+| [outputs/errors_by_week.csv](contributions/sam/outputs/errors_by_week.csv) | One-week-ahead forecast errors for each target week and model |
+| [data/raw/](contributions/sam/data/raw/) | Weekly gasoline, EPU and RBOB series, and the daily GPR file |
+
+To run it from the repository root:
+
+```bash
+python -m pip install -r contributions/sam/requirements.txt
+python contributions/sam/analysis/rbob_politics.py
+```
+
 ### Documentation
 
 - [Analysis and results](contributions/jiyong/outputs/final_analysis/final_analysis.md)
@@ -45,6 +70,7 @@ The analysis uses saved data snapshots and does not reconstruct the data revisio
 - [Data sources](contributions/jiyong/docs/DATA.md)
 - [Validation record](contributions/jiyong/docs/VALIDATION.md)
 - [Integration notes](contributions/jiyong/docs/MERGE_GUIDE.md)
+- [Political variables analysis](contributions/sam/docs/report.md)
 
 ## 한국어
 
@@ -82,6 +108,31 @@ python contributions/jiyong/run_analysis.py --stage evaluation
 
 분석에는 당시 저장한 데이터 스냅샷을 사용했으며, 과거 발표일별 자료 개정 이력까지 복원하지는 않았습니다. 예산 실험과 Brent 보조 분석은 모형 구성이 달라 각 문서에서 따로 설명했습니다.
 
+### 정치 관련 외생변수 분석
+
+뉴스 기반 정치 지수가 다음 주 예측을 개선하는지 따로 검증했습니다. 사용한 지수는 경제정책 불확실성 지수(EPU)와 지정학적 위험 지수(GPR, 위협·행위 구성요소 포함)입니다. 두 지수는 월~일 주 단위로 평균해 로그 변화로 바꾸었고, 예측 시점 직전의 완결된 주 값만 사용했습니다.
+
+- **단순 모형 비교(2020~2024년).** 벤치마크, ARIMA, Brent·EPU·GPR을 넣은 SARIMAX, LSTM/GRU를 78주 시험 기간에서 비교했습니다. 유용한 외생변수는 시차 Brent뿐이었고, EPU와 GPR은 RMSE를 거의 바꾸지 못했습니다.
+- **RBOB 가격차 모형에 정치 지수 추가.** 주요 백테스트와 같은 353주에서 전국 C 모형에 지수를 추가했습니다. 어떤 조합도 RMSE를 0.6% 넘게 바꾸지 않았고 통계적으로 유의하지 않았습니다. 2020~2024년, 2025~2026년, 정치적 충격이 큰 주에서도 결과는 같았습니다.
+
+정치적 위험은 선물가격을 거쳐 소매가에 반영되는 것으로 보이며, 예측 시점에는 RBOB 가격차에 이미 담겨 있습니다.
+
+| 파일 | 내용 |
+| --- | --- |
+| [analysis/rbob_politics.py](contributions/sam/analysis/rbob_politics.py) | EPU/GPR 포함·제외 C 모형 백테스트, Diebold–Mariano 검정과 블록 부트스트랩 구간 |
+| [notebooks/TimeSeries.ipynb](contributions/sam/notebooks/TimeSeries.ipynb) | 단순 모형 비교(26개 모형), Google Colab용 |
+| [docs/report.md](contributions/sam/docs/report.md) | 방법, 결과표, 강건성 점검 |
+| [outputs/results.txt](contributions/sam/outputs/results.txt) | 스크립트가 출력한 결과표 |
+| [outputs/errors_by_week.csv](contributions/sam/outputs/errors_by_week.csv) | 목표 주차·모형별 1주 후 예측 오차 |
+| [data/raw/](contributions/sam/data/raw/) | 주별 휘발유·EPU·RBOB 계열과 일별 GPR 파일 |
+
+저장소 최상위 폴더에서 실행합니다.
+
+```bash
+python -m pip install -r contributions/sam/requirements.txt
+python contributions/sam/analysis/rbob_politics.py
+```
+
 ### 분석 문서
 
 - [분석 결과](contributions/jiyong/outputs/final_analysis/final_analysis.md)
@@ -89,3 +140,4 @@ python contributions/jiyong/run_analysis.py --stage evaluation
 - [데이터 출처](contributions/jiyong/docs/DATA.md)
 - [검증 기록](contributions/jiyong/docs/VALIDATION.md)
 - [코드 통합 시 참고사항](contributions/jiyong/docs/MERGE_GUIDE.md)
+- [정치 관련 외생변수 분석](contributions/sam/docs/report.md)
