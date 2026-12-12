@@ -1,0 +1,111 @@
+feature sample: 2006-01-16 to 2026-12-07 1091
+
+=== Main window 2020-01-06 - 2026-10-05 (matches team's matched comparison) ===
+                         n  RMSE   MAE  vs C %  DM p           95% CI
+model                                                                
+A  price history       353 6.251 4.056 -15.463 0.000  [-27.70, -8.62]
+C  RBOB spread (team)  353 5.414 3.369     NaN   NaN              NaN
+C + EPU                353 5.415 3.380  -0.021 0.896   [-0.34, +0.38]
+C + GPR                353 5.414 3.372   0.003 0.981   [-0.20, +0.20]
+C + EPU + GPR          353 5.416 3.383  -0.030 0.882   [-0.43, +0.44]
+C + GPR acts/threats   353 5.414 3.371  -0.005 0.973   [-0.25, +0.23]
+C + EPU, GPR levels    353 5.445 3.391  -0.568 0.132   [-1.27, +0.25]
+A + EPU + GPR          353 6.240 4.049 -15.249 0.000  [-27.26, -8.46]
+C vs A RMSE reduction: 13.39%  DM p=0.000
+A + EPU + GPR vs A: 0.19% DM p=0.439
+
+=== 2020-2024 ===
+                         n  RMSE  vs C %  DM p           95% CI
+model                                                          
+A  price history       261 5.498 -14.300 0.005  [-28.85, -5.48]
+C  RBOB spread (team)  261 4.810     NaN   NaN              NaN
+C + EPU                261 4.813  -0.070 0.750   [-0.61, +0.49]
+C + GPR                261 4.806   0.080 0.339   [-0.06, +0.39]
+C + EPU + GPR          261 4.811  -0.011 0.962   [-0.50, +0.74]
+C + GPR acts/threats   261 4.808   0.051 0.571   [-0.09, +0.39]
+C + EPU, GPR levels    261 4.846  -0.746 0.218   [-1.66, +0.65]
+A + EPU + GPR          261 5.481 -13.946 0.006  [-28.70, -5.33]
+
+=== 2025-Oct 2026 ===
+                        n  RMSE  vs C %  DM p           95% CI
+model                                                         
+A  price history       92 8.012 -17.074 0.003  [-42.48, -8.04]
+C  RBOB spread (team)  92 6.844     NaN   NaN              NaN
+C + EPU                92 6.840   0.048 0.838   [-0.39, +0.78]
+C + GPR                92 6.851  -0.106 0.690   [-0.87, +0.21]
+C + EPU + GPR          92 6.847  -0.056 0.872   [-0.99, +0.55]
+C + GPR acts/threats   92 6.849  -0.083 0.807   [-0.91, +0.30]
+C + EPU, GPR levels    92 6.865  -0.319 0.321   [-1.04, +0.20]
+A + EPU + GPR          92 8.011 -17.051 0.004  [-42.32, -7.77]
+
+=== Sam's test window Jul 2023-Dec 2024 ===
+                        n  RMSE  vs C %  DM p           95% CI
+model                                                         
+A  price history       78 4.355 -29.353 0.009  [-51.11, -9.65]
+C  RBOB spread (team)  78 3.367     NaN   NaN              NaN
+C + EPU                78 3.345   0.632 0.511   [-1.28, +2.56]
+C + GPR                78 3.359   0.239 0.534   [-0.42, +1.32]
+C + EPU + GPR          78 3.338   0.839 0.422   [-1.04, +3.17]
+C + GPR acts/threats   78 3.354   0.387 0.316   [-0.33, +1.57]
+C + EPU, GPR levels    78 3.353   0.395 0.676   [-1.51, +1.98]
+A + EPU + GPR          78 4.314 -28.131 0.013  [-50.39, -8.23]
+
+=== Through latest (Dec 7 2026) ===
+                         n  RMSE  vs C %  DM p           95% CI
+model                                                          
+A  price history       362 6.258 -14.668 0.000  [-26.13, -7.96]
+C  RBOB spread (team)  362 5.457     NaN   NaN              NaN
+C + EPU                362 5.457  -0.000 0.999   [-0.34, +0.34]
+C + GPR                362 5.456   0.012 0.919   [-0.18, +0.20]
+C + EPU + GPR          362 5.457  -0.001 0.996   [-0.40, +0.42]
+C + GPR acts/threats   362 5.455   0.036 0.815   [-0.20, +0.27]
+C + EPU, GPR levels    362 5.485  -0.508 0.162   [-1.24, +0.22]
+A + EPU + GPR          362 6.243 -14.403 0.000  [-25.18, -7.71]
+
+=== High political-uncertainty weeks (EPU or GPR above 2015-19 90th pct): n=274 ===
+                         n  RMSE  vs C %  DM p           95% CI
+model                                                          
+A  price history       274 6.631 -13.677 0.001  [-25.84, -7.01]
+C  RBOB spread (team)  274 5.833     NaN   NaN              NaN
+C + EPU                274 5.839  -0.091 0.574   [-0.42, +0.30]
+C + GPR                274 5.837  -0.056 0.667   [-0.32, +0.15]
+C + EPU + GPR          274 5.842  -0.159 0.443   [-0.61, +0.27]
+C + GPR acts/threats   274 5.837  -0.066 0.688   [-0.36, +0.18]
+C + EPU, GPR levels    274 5.877  -0.745 0.070   [-1.51, +0.13]
+A + EPU + GPR          274 6.617 -13.432 0.001  [-25.25, -6.83]
+
+=== Political shock weeks (EPU or GPR jump above 2015-19 90th pct of weekly changes): n=69 ===
+                        n  RMSE  vs C %  DM p           95% CI
+model                                                         
+A  price history       69 9.172  -3.594 0.227  [-42.96, +0.53]
+C  RBOB spread (team)  69 8.854     NaN   NaN              NaN
+C + EPU                69 8.858  -0.049 0.824   [-0.70, +0.96]
+C + GPR                69 8.849   0.058 0.769   [-0.37, +0.35]
+C + EPU + GPR          69 8.855  -0.014 0.962   [-0.90, +1.01]
+C + GPR acts/threats   69 8.847   0.082 0.746   [-0.33, +0.48]
+C + EPU, GPR levels    69 8.921  -0.756 0.247   [-1.98, +0.98]
+A + EPU + GPR          69 9.136  -3.186 0.272  [-40.30, +0.72]
+
+=== Other weeks: n=79 ===
+                        n  RMSE  vs C %  DM p            95% CI
+model                                                          
+A  price history       79 4.703 -30.607 0.017  [-47.89, -14.98]
+C  RBOB spread (team)  79 3.601     NaN   NaN               NaN
+C + EPU                79 3.578   0.619 0.379    [-0.70, +1.83]
+C + GPR                79 3.581   0.543 0.030    [+0.30, +0.91]
+C + EPU + GPR          79 3.559   1.150 0.136    [-0.14, +2.52]
+C + GPR acts/threats   79 3.581   0.556 0.021    [+0.29, +1.02]
+C + EPU, GPR levels    79 3.563   1.052 0.132    [+0.08, +2.17]
+A + EPU + GPR          79 4.704 -30.636 0.020  [-47.95, -14.64]
+
+C + EPU + GPR  phi=0.431
+  const         0.337  se  0.235  t   1.44
+  dev          -0.277  se  0.013  t -21.80
+  epu          -0.664  se  0.369  t  -1.80
+  gpr           0.489  se  0.510  t   0.96
+
+C + EPU, GPR levels  phi=0.429
+  const         0.359  se  0.235  t   1.53
+  dev          -0.276  se  0.013  t -21.72
+  epu_lvl      -0.733  se  0.440  t  -1.67
+  gpr_lvl       0.540  se  0.645  t   0.84
