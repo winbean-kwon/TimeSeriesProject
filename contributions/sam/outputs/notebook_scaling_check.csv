@@ -1,0 +1,8 @@
+SARIMAX model,RMSE | new_train_only,RMSE | old_full_sample,"DM p vs ARMA(1,1) | new_train_only","DM p vs ARMA(1,1) | old_full_sample"
++brent,4.12208,4.12226,0.00302,0.00304
++brent+epu+gpr,4.08975,4.08994,0.03186,0.03195
++epu,4.50353,4.50351,0.94128,0.94069
++epu+gpr,4.4928,4.49284,0.72731,0.72796
++gpr,4.49058,4.49057,0.35644,0.35647
++gpr threat/act,4.48825,4.48822,0.53634,0.53572
+"ARMA(1,1) baseline",4.5058,4.5058,,

@@ -5,17 +5,19 @@ Team model C (national): weekly change in US retail gasoline, regression with AR
 estimated by conditional least squares on an expanding window, refit every week.
   regressor: deviation of (retail_t - last RBOB close of the preceding trading week)
              from its mean over the previous 52 weeks (current week excluded).
-Political additions follow Sam's notebook: weekly means (Mon-Sun) of the daily indices,
+Political additions follow the notebook (notebooks/TimeSeries.ipynb): weekly means (Mon-Sun) of the daily indices,
 converted to log changes. Only the last complete week before the forecast origin is used.
 
 Run from contributions/sam/:  python analysis/rbob_politics.py
 Inputs : data/raw/weekly_raw.txt, data/raw/data_gpr_daily_recent.dta
 Outputs: outputs/errors_by_week.csv, outputs/results.txt (printed tables)
+Tests  : DM p-values use Newey-West HAC standard errors with 4 lags; 95% intervals for the
+         RMSE change come from 10,000 paired 8-week block resamples.
 """
 import os
 import numpy as np, pandas as pd
 from scipy.optimize import minimize_scalar
-from scipy import stats
+import statsmodels.api as sm
 
 rng = np.random.default_rng(12)
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # contributions/sam
@@ -93,10 +95,16 @@ SPECS = {
     "A + EPU + GPR": ["epu", "gpr"],
 }
 
-def dm(e_base, e_new):
-    d = e_base**2 - e_new**2
-    st = d.mean() / np.sqrt(d.var(ddof=1) / len(d))
-    return st, 2 * (1 - stats.t.cdf(abs(st), len(d) - 1))
+def dm(e_base, e_new, lags=4):
+    """Two-sided Diebold-Mariano test on the squared-error differential.
+
+    The mean of d = e_base^2 - e_new^2 is tested with a Newey-West (HAC, Bartlett kernel)
+    standard error with 4 lags, the same calculation as the team's other one-week DM tests
+    (OLS of d on a constant with cov_type="HAC"). Positive statistic = new model is more accurate.
+    """
+    d = np.asarray(e_base**2 - e_new**2, dtype=float)
+    r = sm.OLS(d, np.ones(len(d))).fit(cov_type="HAC", cov_kwds={"maxlags": lags})
+    return float(r.tvalues[0]), float(r.pvalues[0])
 
 def block_ci(e_base, e_new, B=10000, L=8):
     n = len(e_base); a, b = e_base.values**2, e_new.values**2
@@ -138,7 +146,7 @@ if __name__ == "__main__":
           f"DM p={dm(E['A  price history'], E['A + EPU + GPR'])[1]:.3f}")
 
     subs = {"2020-2024": ("2020-01-06", "2024-12-30"), "2025-Oct 2026": ("2025-01-06", END),
-            "Sam's test window Jul 2023-Dec 2024": ("2023-07-10", "2024-12-30"),
+            "Notebook test window Jul 2023-Dec 2024": ("2023-07-10", "2024-12-30"),
             "Through latest (Dec 7 2026)": (START, "2026-12-07")}
     tabs = {"main": t_main}
     for name, (a, b) in subs.items():
