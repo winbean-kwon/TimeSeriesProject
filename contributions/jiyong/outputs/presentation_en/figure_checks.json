@@ -1,0 +1,24 @@
+{
+  "other_seven_states": [
+    "California",
+    "Colorado",
+    "Massachusetts",
+    "Minnesota",
+    "New York",
+    "Ohio",
+    "Washington"
+  ],
+  "spread_median_RMSE_change_pct": {
+    "1": -5.919590486513549,
+    "2": -7.087295048765007,
+    "3": -8.924972375697394,
+    "4": -11.044387904231687
+  },
+  "reversion_gain_correlation": 0.7380373668339912,
+  "break_profile_maxima": {
+    "Florida": 22.825101707876676,
+    "Texas": 12.46477009072017,
+    "California": 3.0230103944568114,
+    "Massachusetts": 2.6514692270818947
+  }
+}

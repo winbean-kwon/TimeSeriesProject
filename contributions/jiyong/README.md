@@ -58,10 +58,23 @@ python -m jupyter lab
 | `data/` | 초기 분석에 사용한 원자료, 전처리 데이터, 공급량 자료 |
 | `outputs/final_analysis/` | 지역별 예측값, 모형 비교표, 가격 상승 판별 및 예산 평가 결과 |
 | `outputs/eda/` | 기초 통계와 상관분석 결과, EDA 그림 |
+| `outputs/presentation_en/` | Final 발표에 사용한 영문 그래프, SVG 원본과 페이지별 교체 목록 |
 | `outputs/intermediate_feedback/` | 중간발표 후속 분석의 결과표와 설명 |
 | `outputs/matched_brent/`, `outputs/matched_brent_1990/` | 두 Brent 노트북에서 계산한 주별 예측값과 평가 결과 |
 | `docs/` | 코드 설명, 데이터 출처, 재현 확인 결과 |
 | `MANIFEST.json` | 분석 파일과 데이터의 SHA-256 해시 |
+
+### 발표용 영문 그래프
+
+저장소 최상위 폴더에서 다음 명령으로 영문 그래프 8종을 PNG와 SVG로 생성합니다.
+
+```bash
+python contributions/jiyong/analysis/presentation_figures_en.py
+```
+
+이 스크립트는 `contributions/seungbin/outputs/final/`의 저장된 결과 CSV를 읽습니다. 따라서 저장소의 두 기여 폴더를 함께 받아야 합니다. 구조 변화 탐색 곡선은 함께 저장한 캐시를 사용하며, 기본 실행은 모형을 다시 추정하지 않습니다.
+
+사용한 결과 파일, 곡선 재계산 방법과 발표 페이지 대응은 [영문 그래프 안내](outputs/presentation_en/README.md)에 정리했습니다. 이 작업은 그래프의 제목·축·범례를 영어로 표시하며, 승빈의 분석 코드와 원본 결과는 수정하지 않습니다.
 
 ## 비교한 모형
 

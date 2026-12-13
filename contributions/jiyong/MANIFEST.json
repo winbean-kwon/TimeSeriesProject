@@ -1,10 +1,10 @@
 {
-  "analysis_version": "2026-12-04",
+  "analysis_version": "2026-12-13",
   "python_version": "3.13.9",
   "data_sources": "docs/DATA.md",
   "sha256": {
     "analysis/alternative_retail_models.py": "891324dbd9d0914ada0b8180a1e8fd722c2f38ccf903178ed2435c9a0ac93457",
-    "analysis/brent_rbob_matched_test.py": "6d65067fce03e277163d3e6f05ddab3ae198fd8b6328ffae24e32f51e55f50e5",
+    "analysis/brent_rbob_matched_test.py": "3c2beb5edff7c194dc4a5027c819d003f2095aca0dfac85cd5a1b4bdd26ae50b",
     "analysis/exogenous_hypotheses.py": "1a2d3856e68eb6519bd4911f55e7b819f3502ebb6c20f6be4d2331de83c1e250",
     "analysis/final_regional_forecast.py": "293f38d9e0cbc142716a6f869401f58fb4f1151cc6f52f572f9a2cb4a1451bbb",
     "analysis/final_state_forecast.py": "92d7b2cf26d750e63493dc6b9907a9891767f5e59fb9828c92998c864e2730f6",
@@ -19,6 +19,7 @@
     "analysis/ml_signal_comparison.py": "152d114e37fd01b253fdbedbb67aac2261a1f90eb675dfd5291a76a57c2cba6b",
     "analysis/multihorizon_brent.py": "beb96aa4641f2d8a3ddfd587767c3da1412c9281b64140ca9d8a0c496b6870c8",
     "analysis/prepare_eda.py": "97c2975de0d42d2b770dcd0651947297b87d14d35c302394203e348a1a88f4c0",
+    "analysis/presentation_figures_en.py": "d5b1d2faa8c39849d1992c2a44d3b10386a20f5fd61b7d1f7ef338db3671530c",
     "analysis/price_direction_evaluation.py": "48bd170bafbfd674a43ec293d8393bfbfb0dd360da688972efeeaf3bec638b0d",
     "analysis/retail_release_forecast.py": "62d1730e9f2dc11516ba4dbf14c1d98b1cd6cd7bd0752bfa4706fddb7c867934",
     "analysis/retail_signal_followup.py": "439fa8028f83462bb8f5ffe2ee5bd94fb67642631db7bc9dc9ca6bda6c11173b",
@@ -92,6 +93,26 @@
     "outputs/matched_brent/forecast_metrics.csv": "1a6805d9a20c1259f9afddc261f8bef04eea63b6c113fb3b0f0b6602bec79041",
     "outputs/matched_brent/weekly_forecasts.csv": "665a0596ddf0c571b613f98638b9f9b58465cc6d1feb35d029f728d9241b8e3b",
     "outputs/matched_brent_1990/forecast_metrics.csv": "13c8a964efc31eeafd1e4fbd2552053661d669a61f562c588036ba43afc8205b",
-    "outputs/matched_brent_1990/weekly_forecasts.csv": "07b423b57ece9b07d64253dceebe8bc586025f1cfe47ac526da8db35750a23c2"
+    "outputs/matched_brent_1990/weekly_forecasts.csv": "07b423b57ece9b07d64253dceebe8bc586025f1cfe47ac526da8db35750a23c2",
+    "outputs/presentation_en/F1_horizons_en.png": "bc2687a7895d468643c196ee511c4f0926200e5f697b70120d8869dfa2efdf81",
+    "outputs/presentation_en/F1_horizons_en.svg": "c2413ccc15dbca735555db05593b63b0bb597c9d88fa85d069ba90e16110ff0b",
+    "outputs/presentation_en/F2_why_fl_tx_en.png": "7e2043a28c57d52f12ad40a37a0fde98aa72d7e4ebb4cdc376e4fd8e05de2f6d",
+    "outputs/presentation_en/F2_why_fl_tx_en.svg": "7e16bd1019355f640971b509ead75e65d5542ea93fa3a8b80179f543e6f8fa17",
+    "outputs/presentation_en/F3_interval_coverage_en.png": "21813e0a2af3e11d624f3deace9202baa56b06f8cac3789efe61660479b38b22",
+    "outputs/presentation_en/F3_interval_coverage_en.svg": "f070754a99d6e12dc18646eb9d2680b2fb73df89bd113bd7debff85836d64205",
+    "outputs/presentation_en/F4_structural_break_en.png": "8326ecb34ebdd43460c801e4a17ad2f86e69fcd8c2363dfc8ed71a112bef4c59",
+    "outputs/presentation_en/F4_structural_break_en.svg": "328c172410623472df70485a20f48c869c44e7f1fb3843ade96bc1d22ed28ffa",
+    "outputs/presentation_en/F6_experiments_en.png": "f9063034ac36bdc975d902a9d6c675bdb670572f482d071d429006d88f34ddc1",
+    "outputs/presentation_en/F6_experiments_en.svg": "5553dafe305ae1b84b1f7e705904828141f8908587c1639e466f2212f34ceff0",
+    "outputs/presentation_en/F7_large_rise_shocks_en.png": "4319cd58977f1e35669bd109f8d6a7717bdd6985636fd658a69738f11e47b662",
+    "outputs/presentation_en/F7_large_rise_shocks_en.svg": "86aee0250beb05c0a2e0b66f00dddd3e8ca69dfcd2a476575bdcfdda883ca801",
+    "outputs/presentation_en/F7a_large_rise_en.png": "40a749c2cd1f6798d5b6c44e73be398ff741827f3eb021f60ed2cdb346383622",
+    "outputs/presentation_en/F7a_large_rise_en.svg": "7c4f1de69b57d1e48c80571e8c9a51684751c966eba9f11bea78efb8f666014c",
+    "outputs/presentation_en/F7b_shock_exclusion_en.png": "ccbc1ac2faeb04d6db1ef88415add259e7327f8faddf46b1d490f54b97ca053e",
+    "outputs/presentation_en/F7b_shock_exclusion_en.svg": "b67fd2cb58b4c5a8285b1e12e8a57969271fe443c025aa80d6206beeb5c0d1f4",
+    "outputs/presentation_en/README.md": "451dfdac5dc30dbcd5b8a0b66c7d63b05598ef221f1b2de6d5df1a6de6fa92e6",
+    "outputs/presentation_en/figure_checks.json": "74ef5fe825b1de5447bf2acddb289ee40e40435e8443691bf633c2f09208b2e9",
+    "outputs/presentation_en/slide_image_map.csv": "05bdd530257b064cf22e29242e96979e8cb7b8e5d617e17fd29621136bea0963",
+    "outputs/presentation_en/structural_break_profiles.csv": "59ab6801e2f2418f2c2baf5e52f3e8671e5f1402e50edc2f272faed7b329dd26"
   }
 }
